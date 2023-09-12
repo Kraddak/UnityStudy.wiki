@@ -7,7 +7,7 @@ Who is familiar with Unity, know that when we want to make any kind of action du
 [Update example](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L38)
 ```C#
     private void Update(){ 
-        // if this boolean is true, then no command is registered right? The update function will terminate here
+        / if this boolean is true, then no command is registered right? The update function will terminate here
         if(isBusy) return;
 
         // of course there will be a enemy turn, and the player can't interact while the enemy is moving
