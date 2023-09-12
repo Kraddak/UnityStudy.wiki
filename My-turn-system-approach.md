@@ -5,7 +5,8 @@ To us this means that we want a system that monitors player input, records comma
 Who is familiar with Unity, know that when we want to make any kind of action during a period of time, then writing code in Update is a possibility. Therefore if we want to have a system that monitors the player input, we would need to check here for user command and the rest.
 
 [Update example](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L38)
-`    private void Update(){ 
+`    
+private void Update(){ 
         if(isBusy) return;
 
 
@@ -21,5 +22,6 @@ Who is familiar with Unity, know that when we want to make any kind of action du
 
 
         HandleSelectedAction();
-    }`
+    }
+`
  
