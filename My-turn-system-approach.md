@@ -29,7 +29,10 @@ This is a good starting point, we funnel every user input through this code, and
 This approach requires a few consideration. Mainly that the "boolean isBusy" is touched every time really carefully. Every action needs to put it to true when starts, and false when it ends. And the course propose a really good way to do it by the usage of events.
 We can see that every time the HandleSelectedAction() is called we indeed [set the isBusy to true](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L69).
 We can also expect the called action to [put isBusy to true](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/UnitActionSystem.cs#L70C49-L70C58), and it's exactly what happens.
-We can expect that also actions would do things over time, and therefore use the Update function, and we might therefore want to check if the action can operate or maybe be blocked by some conditions. That's why we see for example in the [move action](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/MoveAction.cs#L18) the check of [isActive](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/BaseAction.cs#L11) a protected field of the abstract class BaseAction. We now have even two variables that will interact with the flow of the user input.
+
+***
+
+We can expect that also actions would do things over time, and therefore use the Update function. We might therefore want to check if the action can operate or maybe be blocked by some conditions. That's why we see for example in the [move action](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/MoveAction.cs#L18) the check of [isActive](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/BaseAction.cs#L11) a protected field of the abstract class BaseAction. We now have even two variables that will interact with the flow of the user input.
 Again this might work depending on the project, but I prefer to have more control over this flow, and not to have everything so dependant on two boolean variables.
 
 ## The Task workflow
