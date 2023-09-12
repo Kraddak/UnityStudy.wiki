@@ -21,7 +21,6 @@ Who is familiar with Unity, know that when we want to make any kind of action du
         // we may have some conditions to check before issuing the user's command
         if(TryHandleUnitSelection()) return;
 
-
         // we finally execute the action
         HandleSelectedAction();
     }
