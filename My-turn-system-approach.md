@@ -26,7 +26,7 @@ Who is familiar with Unity, know that when we want to make any kind of action du
     }
 ```
 This is a good starting point, we funnel every user input through this code, and if we don't mess things up, everything would go right. I have nothing against this approach, it is simple and effective, but I am not really satisfied by this for the following reasons.
-This approach requires a few consideration. Main of all that the "boolean isBusy" is touched every time really carefully. Every action needs to put it to true when starts, and false when it ends. And the course propose a really good way to do it by the usage of events.
-We can see that every time the HandleSelectedAction() is called we indeed [set the isBusy to true](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L69)
+This approach requires a few consideration. Mainly that the "boolean isBusy" is touched every time really carefully. Every action needs to put it to true when starts, and false when it ends. And the course propose a really good way to do it by the usage of events.
+We can see that every time the HandleSelectedAction() is called we indeed [set the isBusy to true](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L69).
 
  
