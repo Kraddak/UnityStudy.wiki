@@ -26,4 +26,6 @@ Who is familiar with Unity, know that when we want to make any kind of action du
         HandleSelectedAction();
     }
 ```
+This is a good starting point, we funnel every user input into this code, and if we don't mess up things, everything would go right. I have nothing against this approach, it is simple and effective, but I am not really satisfied by this for the following reasons.
+
  
