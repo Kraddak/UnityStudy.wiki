@@ -2,26 +2,27 @@ All turn-based games have this concept in common, unrelated actions/commands sim
 To us this means that we want a system that monitors player input, records command, and blocks other actions (for example another user command) until the current one is finished.
 
 ## A consideration about the MonoBehaviour.Update() function
-Who is familiar with Unity, know that when we want to make any kind of action during a period of time, then writing code in Update is a possibility. Therefore if we want to have a system that monitors the player input, we would need to check here for user command and the rest.
+Who is familiar with Unity, know that when we want to make any kind of action during a period of time, then writing code in Update is a possibility. Therefore if we want to have a system that monitors the player input, we would need to check here for user command and the rest. While studying the strategy game course by CodeMonkey a similar notion to the below is proposed.
 
 [Update example](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L38)
-
 ```C#
     private void Update(){ 
+        // if this boolean is true, then no command is registered right? The update function will terminate here
         if(isBusy) return;
 
-
+        // of course there will be a enemy turn, and the player can't interact while the enemy is moving
         if(!TurnSystem.Instance.IsPlayerTurn())
             return;
 
-
+        // a way of asking Unity if the cursor is over a game object and not the "void"
         if(EventSystem.current.IsPointerOverGameObject())
             return;
 
-
+        // we may have some conditions to check before issuing the user's command
         if(TryHandleUnitSelection()) return;
 
 
+        // we finally execute the action
         HandleSelectedAction();
     }
 ```
