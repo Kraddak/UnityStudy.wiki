@@ -6,7 +6,8 @@ Who is familiar with Unity, know that when we want to make any kind of action du
 
 [Update example](https://github.com/Kraddak/UnityStudy/blob/a594b345b610b4a6f6c935a3ba0bca4f8950e653/TurnSystem/UnitActionSystem.cs#L38)
 
-`private void Update(){ 
+` 
+    private void Update(){ 
         if(isBusy) return;
 
 
@@ -22,5 +23,6 @@ Who is familiar with Unity, know that when we want to make any kind of action du
 
 
         HandleSelectedAction();
-    }`
+    }
+`
  
