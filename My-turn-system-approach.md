@@ -67,9 +67,21 @@ With this function we can basically move any object in any direction, no Update 
 ## My turn system approach
 The CharacterController class might be a little overloaded, but there are many good practices in Unity that I still need to learn. This time the [Update](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L63) function is only checking for user input, in this case either if the left click or right click input has been sent. This is because in strategy games selecting a unit with left click and ordering it around with the right click is a commonplace practice.
 This is a minimal approach, but we could later insert more commands that the player may use to interact with the game.
-We can see that both the [left click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L160) and the [right click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L167) call the same [function](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238) but with different parameters. Notice that the [called function](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238), being an higher order function, requires a task as a parameter.
+We can see that both the [left click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L160) and the [right click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L167) call the same [function](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238) but with different parameters. Notice that the [called function (is actually a task)](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238), being an higher order function, requires a function (task) as a parameter.
+```C#
+    public async void TryNextTask(Func<Task> task, int delay = 0){
+        if(tasks.Count > 0) return;
 
+        // This will also start the added task
+        this.tasks.Add(task());
 
+        // Wait for all the current running tasks to finish
+        await Task.WhenAll(this.tasks);
+        await Task.Delay(delay);
+        this.tasks.Clear();
+    }
+```
+This task will simply TRY add task to be executed to a list of tasks, and wait for them to finish. Now if there are tasks running, this will simply do nothing. The thing I like the most about this approach, is that if we want to have more concurrent actions/event happening during the current action playing, we will simply add the needed task to this list!
 
 
  
