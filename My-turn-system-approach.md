@@ -36,7 +36,7 @@ We can expect that also actions would do things over time, and therefore use the
 Again this might work depending on the project, but I prefer to have more control over this flow, and not to have everything so dependant on two boolean variables. Let's say for example that a user action triggers another event from the environment, and maybe that would provoke another animation, remember that in all this time no other user can be issued. I tremble at the consideration of having to control for every event to finish.
 
 ## A small Task workflow review
-Task are a similar concept to Coroutines in Unity. In any case a function denoted with the "async" keyword is eligible to run as an asynchronous task (no surprises here). To put it simply, an async function must always contain the await keyword, which can be used in many ways. The most common is to use the "await Task.Yield();" command. With this we are simply instructing the task to restart from the beginning every new frame. An Example
+Task are a similar concept to Coroutines in Unity. In any case a function denoted with the "async" keyword is eligible to run as an asynchronous task (no surprises here). To put it simply, an async function must always contain the await keyword, which can be used in many ways. The most common is to use the "await Task.Yield();" command. With this we are simply instructing the task to restart from the beginning every new frame. An Example:
 ```C#
     public static async Task MoveTo(Transform movingObject, Vector3 destination, float speed, bool shouldRotate, Action action){
         Vector3 origin = movingObject.position;
@@ -62,6 +62,9 @@ Task are a similar concept to Coroutines in Unity. In any case a function denote
         }
     }
 ```
+With this function we can basically move any object in any direction, no Update function needed. I have a Util class which contains all these [kind of functions](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/Util.cs#L99).
+
+
 
 
 
