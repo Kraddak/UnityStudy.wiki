@@ -35,7 +35,7 @@ We can also expect the called action to [put isBusy to true](https://github.com/
 We can expect that also actions would do things over time, and therefore use their Update function (which is why they are inheriting from MonoBehaviour). We might therefore want to check if the action can operate or maybe be blocked by some conditions. That's why we see for example in the [move action](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/MoveAction.cs#L18) the check of [isActive](https://github.com/Kraddak/UnityStudy/blob/1bd35edfa00e9e05eddff33d430a278a93c06757/TurnSystem/BaseAction.cs#L11) a protected field of the abstract class BaseAction (and they could be more). We now have even two variables that will interact with the flow of the user input.
 Again this might work depending on the project, but I prefer to have more control over this flow, and not to have everything so dependant on two boolean variables. Let's say for example that a user action triggers another event from the environment, and maybe that would provoke another animation, remember that in all this time no other user can be issued. I tremble at the consideration of having to control for every event to finish.
 
-## A small Task workflow review
+## A small Task review
 Task are a similar concept to Coroutines in Unity. In any case a function denoted with the "async" keyword is eligible to run as an asynchronous task (no surprises here). To put it simply, an async function must always contain the await keyword, which can be used in many ways. The most common is to use the "await Task.Yield();" command. With this we are simply instructing the task to restart from the beginning every new frame. An Example:
 ```C#
     public static async Task MoveTo(Transform movingObject, Vector3 destination, float speed, bool shouldRotate, Action action){
@@ -64,6 +64,10 @@ Task are a similar concept to Coroutines in Unity. In any case a function denote
 ```
 With this function we can basically move any object in any direction, no Update function needed. I have a Util class which contains all these [kind of functions](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/Util.cs#L99).
 
+## My turn system approach
+The CharacterController class might be a little overloaded, but there are many good practices in Unity that I still need to learn. This time the [Update](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L63) function is only checking for user input, in this case either if the left click or right click input has been sent. This is because in strategy games selecting a unit with left click and ordering it around with the right click is a commonplace practice.
+This is a minimal approach, but we could later insert more commands that the player may use to interact with the game.
+We can see that both the [left click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L160) and the [right click](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L167) call the same [function](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238) but with different parameters. Notice that the [called function](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/CharacterController.cs#L238), being an higher order function, requires a task as a parameter.
 
 
 
