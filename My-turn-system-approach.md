@@ -82,6 +82,36 @@ We can see that both the [left click](https://github.com/Kraddak/UnityStudy/blob
     }
 ```
 This task will simply TRY to add task to be executed to a list of tasks, and wait for them to finish. Now if there are tasks running, this will simply do nothing. The thing I like the most about this approach, is that if we want to have more concurrent actions/event happening during the current action playing, we will simply add the needed task to this list!
+Let's see how the [MoveAction](https://github.com/Kraddak/UnityStudy/blob/d00359b661ad5f5d0839f2c7cb515b3c86618396/TurnSystem/CharacterController/CC-myApproach/ActionMove.cs#L45) looks like now (I purposely commented some code to grey things out, and make more relevant things more easy to read).
+```C#
+    public override async Task Take(){/*
+        currentPositionIndex = 0;
+        this.pathAsVectors = Pathfinder.Instance.GetCurrentPath();
+        Pathfinder.Instance.Deactivate();
+        if(currentPositionIndex > pathAsVectors.Length){
+            this.isWaitingForAnimationToFinish = false;
+            return;
+        }
+
+        Task recalculateLOS = this.unit.RecalculateLOS(
+            pathAsVectors[pathAsVectors.Length-1], this.unit.GetHeight());
+            CharacterController.Instance.AddTask(recalculateLOS);*/
+
+        OnStartMoving?.Invoke(this.unit, this.movingAnimationSpeed);
+        this.unit.animator.SetBool(s_isMoving, true);
+        // The unit can follow a path, a number of points to reach by moving
+        for(int i=0; i<pathAsVectors.Length; i++)
+            // A call of MoveTo will finish with the unit reached the destination
+            await Util.MoveTo(unit.transform, pathAsVectors[i], movingAnimationSpeed, unit.MantainFootsOnTerrain);
+        
+
+        this.unit.animator.SetBool(s_isMoving, false);
+        OnStopMoving?.Invoke(this, EventArgs.Empty);
+        this.unit.CheckForCover();/*
+        this.pathAsVectors = null;
+        Pathfinder.Instance.Activate(this.unit.transform.position, this.unit.GetRemainingMovement());*/
+    }
+```
 
 
  
