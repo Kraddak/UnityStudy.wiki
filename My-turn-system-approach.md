@@ -81,7 +81,7 @@ We can see that both the [left click](https://github.com/Kraddak/UnityStudy/blob
         this.tasks.Clear();
     }
 ```
-This task will simply TRY add task to be executed to a list of tasks, and wait for them to finish. Now if there are tasks running, this will simply do nothing. The thing I like the most about this approach, is that if we want to have more concurrent actions/event happening during the current action playing, we will simply add the needed task to this list!
+This task will simply TRY to add task to be executed to a list of tasks, and wait for them to finish. Now if there are tasks running, this will simply do nothing. The thing I like the most about this approach, is that if we want to have more concurrent actions/event happening during the current action playing, we will simply add the needed task to this list!
 
 
  
