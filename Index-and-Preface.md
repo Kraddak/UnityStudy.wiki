@@ -7,4 +7,4 @@ The objective of this wiki is to explain various concept I have learned while us
 
 [An intermediate course for turn based strategy games by CodeMonkey](https://www.udemy.com/course/unity-turn-based-strategy/)
 
-[A video tutorial on how to create a random map generator on unity by Sebastian Lague](https://www.youtube.com/watch?v=wbpMiKiSKm8&list=PLFt_AvWsXl0eBW2EiBtl_sxmDtSgZBxB3)
+[A video tutorial on how to create a random map generator by Sebastian Lague](https://www.youtube.com/watch?v=wbpMiKiSKm8&list=PLFt_AvWsXl0eBW2EiBtl_sxmDtSgZBxB3)
