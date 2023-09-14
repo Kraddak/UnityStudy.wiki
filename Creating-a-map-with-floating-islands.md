@@ -6,5 +6,8 @@ We can populate a 2x2 array with height values with the [Perlin noise function](
 
 
 
-
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/7c4a6aae-2951-4430-9218-bd866dc75f80)
+
+![NoiseMap](https://github.com/Kraddak/UnityStudy/assets/40320975/343f7516-d025-4f68-8989-954155ffcdb7)
+
+
