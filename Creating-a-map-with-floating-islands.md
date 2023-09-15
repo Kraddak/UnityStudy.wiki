@@ -20,6 +20,6 @@ Of course the mesh's triangle needs also to be defined, and is not that simple, 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/a3d1baf5-43d1-4410-9db8-3aad1cbb7b5a)
 
 
-![image](https://github.com/Kraddak/UnityStudy/assets/40320975/6b4d0792-6938-440f-becd-ab356fccaba1)
+![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ed305fe8-3750-4879-a973-0c193f313a8c)
 
 
