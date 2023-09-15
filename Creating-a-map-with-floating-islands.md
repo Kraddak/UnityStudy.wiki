@@ -14,3 +14,12 @@ Of course the mesh's triangle needs also to be defined, and is not that simple, 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/7c4a6aae-2951-4430-9218-bd866dc75f80)
 
 
+
+
+
+![image](https://github.com/Kraddak/UnityStudy/assets/40320975/a3d1baf5-43d1-4410-9db8-3aad1cbb7b5a)
+
+
+![image](https://github.com/Kraddak/UnityStudy/assets/40320975/6b4d0792-6938-440f-becd-ab356fccaba1)
+
+
