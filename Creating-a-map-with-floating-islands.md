@@ -50,15 +50,17 @@ public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight,
     return meshData;
 }
 ```
-The check `heightMap[x, z] > voidHeight` is here to ignore the lower values, and not add terrain but it's not enough
+The check `heightMap[x, z] > voidHeight` is here to ignore the lower values, and not add terrain but it's not enough.
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ed305fe8-3750-4879-a973-0c193f313a8c)
 
 ***
 
 We need to act also on the noise map. I decided that -1 would be the "void" level/value, 0 the lowest altitude of the terrain, all else would go upper. I wanted also to have a square grid look for the map. We can now [render all the lower values -1](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/Noise.cs#L91), and we now that the border vectors of [the islands are all 0](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/Noise.cs#L118).
-
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ef2c1b99-824e-4226-b4b9-f6771943015d)
+The problem is that various values at the border of the islands are now to 0, and without any precautions, we end up creating creating this weird triangles. Look at the image below, it represent the noise map. The darker the values the higher the terrain. When creating the triangles, we could use only the red dots as a border, and ignore the green ones.
+![image](https://github.com/Kraddak/UnityStudy/assets/40320975/3e5bdd08-cb8a-4548-88b6-3b1b7e44406d)
+
 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/a3d1baf5-43d1-4410-9db8-3aad1cbb7b5a)
-
+If we consider that 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/1694d984-e246-42b0-9ea1-44bdd13f4452)
