@@ -10,7 +10,47 @@ The next step would be to use a mesh, and use this relation: We have x and z as 
  a = x
  c = z
  b = heightMap[x,z] (aka "y")
-Of course the mesh's triangle needs also to be defined, and is not that simple, but you can see [the code here](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/MeshGenerator.cs#L43). The parameter voidHeight is used for limiting where to create the "terrain", as I said, my objective is to have floating islands. The result is nice, but not satisfactory, as we have weird triangle like slices all over the border.
+Of course we need to define also the triangles. The code initially looked like this:
+```C#
+public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight, float heightMultiplier, AnimationCurve heightCurve){
+    int sizeX = heightMap.GetLength(0);
+    int sizeZ = heightMap.GetLength(1);
+    MeshData meshData = new MeshData(sizeX, sizeZ);
+
+    int vertexIndex = 0;
+    for (int x = 0; x < sizeX; x++){
+        for (int z = 0; z < sizeZ; z++){
+
+            if (heightMap[x, z] > voidHeight){
+            Vector3 vertex = new Vector3(x, heightCurve.Evaluate(heightMap [x, z]) * heightMultiplier, z);
+            meshData.vertices[vertexIndex] = vertex;
+                // Set UV coordinates based on vertex position
+                meshData.uvs[vertexIndex] = new Vector2((float)x / sizeX, (float)z / sizeZ);
+
+                // Check neighboring vertices to create triangles
+                if (x < sizeX - 1 && z < sizeZ - 1 && 
+                    heightMap[x + 1, z] > voidHeight && 
+                    heightMap[x, z + 1] > voidHeight && 
+                    heightMap[x + 1, z + 1] > voidHeight)
+                {
+                    int a = vertexIndex;
+                    int b = vertexIndex + sizeZ;
+                    int c = vertexIndex + sizeZ + 1;
+                    int d = vertexIndex + 1;
+                    meshData.AddTriangle(a, c, b);
+                    meshData.AddTriangle(c, a, d);
+                }
+            }
+
+            vertexIndex++;
+        }
+    }
+
+    return meshData;
+}
+```
+
+
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/7c4a6aae-2951-4430-9218-bd866dc75f80)
 
 
