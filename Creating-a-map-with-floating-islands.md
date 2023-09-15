@@ -50,16 +50,7 @@ public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight,
     return meshData;
 }
 ```
-
-
-![image](https://github.com/Kraddak/UnityStudy/assets/40320975/7c4a6aae-2951-4430-9218-bd866dc75f80)
-
-
-
-
-
-
-
+We could now render all the values in the noise map that are lower then x as x... (or 0 really, any value is good really), it would then mean that we have a "sea" level (or void in my case), there shouldn't be land at the lowest value. Though it's not really what we observe when we use the GenerateTerrainMesh function.
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ed305fe8-3750-4879-a973-0c193f313a8c)
 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ef2c1b99-824e-4226-b4b9-f6771943015d)
