@@ -11,7 +11,7 @@ The next step would be to use a mesh, and use this relation: We have x and z as 
  a = x
  c = z
  b = heightMap[x,z] (aka "y")
-Of course we need to define also the triangles. The code initially looked like this:
+Of course we need to define also the triangles. The code initially looked like this ([slightly different to the final version](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/MeshGenerator.cs#L43)):
 ```C#
 public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight, float heightMultiplier, AnimationCurve heightCurve){
     int sizeX = heightMap.GetLength(0);
@@ -50,8 +50,11 @@ public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight,
     return meshData;
 }
 ```
+The check `heightMap[x, z] > voidHeight` is not 
+
 We could now render all the values in the noise map that are lower then x as x... (or 0 really, any value is good really), it would then mean that we have a "sea" level (or void in my case), there shouldn't be land at the lowest value. Though it's not really what we observe when we use the GenerateTerrainMesh function.
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ed305fe8-3750-4879-a973-0c193f313a8c)
+We need an instruction to 
 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ef2c1b99-824e-4226-b4b9-f6771943015d)
 
