@@ -50,11 +50,12 @@ public static MeshData GenerateTerrainMesh(float[,] heightMap, float voidHeight,
     return meshData;
 }
 ```
-The check `heightMap[x, z] > voidHeight` is not 
-
-We could now render all the values in the noise map that are lower then x as x... (or 0 really, any value is good really), it would then mean that we have a "sea" level (or void in my case), there shouldn't be land at the lowest value. Though it's not really what we observe when we use the GenerateTerrainMesh function.
+The check `heightMap[x, z] > voidHeight` is here to ignore the lower values, and not add terrain but it's not enough
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ed305fe8-3750-4879-a973-0c193f313a8c)
-We need an instruction to 
+
+***
+
+We need to act also on the noise map. I decided that -1 would be the "void" level/value, 0 the lowest altitude of the terrain, all else would go upper. I wanted also to have a square grid look for the map. We can now [render all the lower values -1](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/Noise.cs#L91), and we now that the border vectors of [the islands are all 0](https://github.com/Kraddak/UnityStudy/blob/489ba185ce781e6a0a1d597b2bd6122c70f7da07/TurnSystem/MapGeneration/Noise.cs#L118).
 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/ef2c1b99-824e-4226-b4b9-f6771943015d)
 
