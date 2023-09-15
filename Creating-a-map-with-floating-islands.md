@@ -25,3 +25,4 @@ Of course the mesh's triangle needs also to be defined, and is not that simple, 
 
 ![image](https://github.com/Kraddak/UnityStudy/assets/40320975/a3d1baf5-43d1-4410-9db8-3aad1cbb7b5a)
 
+![image](https://github.com/Kraddak/UnityStudy/assets/40320975/1694d984-e246-42b0-9ea1-44bdd13f4452)
