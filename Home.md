@@ -7,3 +7,5 @@ The objective of this wiki is to explain various concept I have learned while us
 [An intermediate course for turn based strategy games by CodeMonkey](https://www.udemy.com/course/unity-turn-based-strategy/)
 
 [A video tutorial on how to create a random map generator by Sebastian Lague](https://www.youtube.com/watch?v=wbpMiKiSKm8&list=PLFt_AvWsXl0eBW2EiBtl_sxmDtSgZBxB3)
+
+![MST - NavMesScene 1 - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-03-15 16-10-39 (1)](https://github.com/Kraddak/UnityStudy/assets/40320975/c05eaf1c-4163-49b5-ba1c-771887b5a5e6)
