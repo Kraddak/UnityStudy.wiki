@@ -4,6 +4,7 @@ This approach differs from using a [custom mesh](https://github.com/Kraddak/Unit
 
 ## A cell approach
 Consider the following notation:
+
 F = a flat floor cell
 ![floorF](https://github.com/Kraddak/UnityStudy/assets/40320975/50433d10-5032-4ef4-a87a-84773bf6075e)
 
