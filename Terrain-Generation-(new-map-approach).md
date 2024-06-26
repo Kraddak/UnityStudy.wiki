@@ -3,7 +3,7 @@ In this section I am going to talk about a different way of generating a map usi
 This approach differs from using a [custom mesh](https://github.com/Kraddak/UnityStudy/wiki/Creating-a-map-with-floating-islands), by using the unity terrain a lot of groundwork is already prepared for us.
 
 ## A cell approach
-Consider the following notation:
+Consider the following notation for cells: C ∈ {F, V, O, A, W, D, S}
 
 F = a flat floor cell
 
@@ -40,7 +40,7 @@ O = a obstacle of spikes
 ![obstacleO](https://github.com/Kraddak/UnityStudy/assets/40320975/76e1337c-5227-4fbf-9a77-bcf7ae8960d3)
 
 
-
+Let's expand the notation putting a number (call it X) on the side of the type of cell, CX. The number X ∈ [0, max altitude] represent the altitude of the cell. We could say then that "F1" is the cell flat floor at altitude 1.
 
 ```
 F0 F0 F0 F0 F0
