@@ -14,3 +14,4 @@ The objective of this wiki is to explain various concept I have learned while us
 
 ![MST - NewMapApproach - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-09-20 09-12-05 (1)](https://github.com/Kraddak/UnityStudy/assets/40320975/b648a870-0272-4439-a5d7-d7f899bb5d0b)
 
+![terrain](https://github.com/Kraddak/UnityStudy/assets/40320975/a5843eda-8a28-4e5d-9bb0-4fd9f825040c)
