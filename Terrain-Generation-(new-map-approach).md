@@ -6,30 +6,37 @@ This approach differs from using a [custom mesh](https://github.com/Kraddak/Unit
 Consider the following notation:
 
 F = a flat floor cell
+
 ![floorF](https://github.com/Kraddak/UnityStudy/assets/40320975/50433d10-5032-4ef4-a87a-84773bf6075e)
 
 
 V = a pit (hole) cell
+
 ![pitV](https://github.com/Kraddak/UnityStudy/assets/40320975/f8c02f7d-cd9d-4987-b4c4-65da15f5cb7c)
 
 
 S = a slope cell climbing ↓
+
 ![slopS](https://github.com/Kraddak/UnityStudy/assets/40320975/7f03db5a-d632-44aa-821c-a123e0ef6b24)
 
 
 D = a slope cell climbing →
+
 ![slopeD](https://github.com/Kraddak/UnityStudy/assets/40320975/7a73bea6-004b-4f12-abb3-98512bbeaa06)
 
 
 W = a slope cell climbing ↑
+
 ![slopeW](https://github.com/Kraddak/UnityStudy/assets/40320975/f354f81f-0ba6-48cb-853d-28489bef55a8)
 
 
 A = a slope cell climbing ←
+
 ![slopeA](https://github.com/Kraddak/UnityStudy/assets/40320975/e726e3c9-19a0-45ca-aaee-1cdd7111b426)
 
 
 O = a obstacle of spikes
+
 ![obstacleO](https://github.com/Kraddak/UnityStudy/assets/40320975/76e1337c-5227-4fbf-9a77-bcf7ae8960d3)
 
 
