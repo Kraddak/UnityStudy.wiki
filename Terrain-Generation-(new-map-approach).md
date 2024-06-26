@@ -5,13 +5,12 @@ This approach differs from using a [custom mesh](https://github.com/Kraddak/Unit
 ## A cell approach
 I want the (terrain) to divided in square cells, and be able to map terrain cells into this [GridSystem](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/GridSystem.cs#L12C9-L12C51).
 
-`
 F0 F0 F0 F0 F0
 F0 F0 F0 F0 F0
 F0 F0 F1 F0 F0
 F0 F0 F0 F0 F0
 F0 F0 F0 F0 F0
-`
+
 
 In my game I want to use a square like map, with square cells. The following image contains the kind of terrain/cells I intend to use for now.
 ![cells](https://github.com/Kraddak/UnityStudy/assets/40320975/28c88625-7dc7-45d4-9485-df2553a70fee)
