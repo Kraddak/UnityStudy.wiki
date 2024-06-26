@@ -10,8 +10,8 @@ The objective of this wiki is to explain various concept I have learned while us
 
 ![MST - NavMesScene 1 - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-03-15 16-10-39](https://github.com/Kraddak/UnityStudy/assets/40320975/65a38bf4-a8de-472d-9f4a-c0f1cba5571b)
 
+![terrain](https://github.com/Kraddak/UnityStudy/assets/40320975/a5843eda-8a28-4e5d-9bb0-4fd9f825040c)
+
 ![MST - NewMapApproach - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-09-20 09-12-05](https://github.com/Kraddak/UnityStudy/assets/40320975/597bf0c0-bcd5-4c9b-8a22-8f94f93ff21a)
 
 ![MST - NewMapApproach - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-09-20 09-12-05 (1)](https://github.com/Kraddak/UnityStudy/assets/40320975/b648a870-0272-4439-a5d7-d7f899bb5d0b)
-
-![terrain](https://github.com/Kraddak/UnityStudy/assets/40320975/a5843eda-8a28-4e5d-9bb0-4fd9f825040c)
