@@ -3,7 +3,7 @@ In this section I am going to talk about a different way of generating a map usi
 This approach differs from using a [custom mesh](https://github.com/Kraddak/UnityStudy/wiki/Creating-a-map-with-floating-islands), by using the unity terrain a lot of groundwork is already prepared for us.
 
 ## A cell approach
-Consider the following notation for cells: C ∈ {F, V, O, A, W, D, S}
+A cell C can be of different types, consider the following notation: C ∈ {F, V, O, A, W, D, S}
 
 F = a flat floor cell
 
@@ -40,8 +40,8 @@ O = a obstacle of spikes
 ![obstacleO](https://github.com/Kraddak/UnityStudy/assets/40320975/76e1337c-5227-4fbf-9a77-bcf7ae8960d3)
 
 
-Let's expand the notation putting a number (call it X) on the side of the type of cell, CX. The number X ∈ [0, max altitude] represent the altitude of the cell. We could say then that "F1" is the cell flat floor at altitude 1.
-
+Let's expand the notation putting a number (call it X) on the side of the type of cell, CX. The number X ∈ [0, max altitude] represent the altitude of the cell. So if C = F, and X = 1, we could say then that "F1" is the cell flat floor at altitude 1.
+In the following example we have a matrix that represent a possible terrain of all flat cells, with only a central cell that stands on higher grounds.
 ```
 F0 F0 F0 F0 F0
 F0 F0 F0 F0 F0
@@ -49,6 +49,10 @@ F0 F0 F1 F0 F0
 F0 F0 F0 F0 F0
 F0 F0 F0 F0 F0
 ```
+This example matrix would then be visualized in reality like the following image
+![cellFloor](https://github.com/Kraddak/UnityStudy/assets/40320975/c4abd23e-5b23-4a21-a73a-f9ab2f010bbf)
+
+
 
 I want the (terrain) to divided in square cells, and be able to map terrain cells into this [GridSystem](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/GridSystem.cs#L12C9-L12C51).
 
