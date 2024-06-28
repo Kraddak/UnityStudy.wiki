@@ -72,7 +72,13 @@ As an esthetic choice I decided to not use the whole map, and leave a small bord
 ![side](https://github.com/Kraddak/UnityStudy/assets/40320975/bb94d0b8-652b-44d6-981d-7303cfaa848f)
 ![hidden](https://github.com/Kraddak/UnityStudy/assets/40320975/0f92e5e3-e6cd-4336-9904-855e1af1c805)
 
-### My terrain decisions and assumptions:
-1. The terrain is more of an urban area rather than a natural area.
-2. 
+Once the shaders will be in place the map would appear very different than what is in reality. The shader is out of the scope of the current objective, and therefore we are going to ignore it for now.
+
+To understand how the Terrain controller class work, we need to understand that the unity terrain has an options to control directly the height values.
+```C#
+private float[,] mesh;
+terrainResolution = terrain.terrainData.heightmapResolution;
+mesh = new float[terrainResolution, terrainResolution];
+terrain.terrainData.SetHeights(0, 0, mesh); // assigning the height values directly
+```
 
