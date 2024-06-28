@@ -53,8 +53,8 @@ This example matrix would then be visualized in reality like the following image
 ![cellFloor](https://github.com/Kraddak/UnityStudy/assets/40320975/c4abd23e-5b23-4a21-a73a-f9ab2f010bbf)
 
 
-## The Cell class
-I defined a [Cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L8) class which will be later used to record if a character is on this cell or not. A collection of these cells would then represent a field of possible positions that a character could move or not move into. I divided each type of cells with inheritance from this class, and built a [method](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L98) to create a cell from string using the previous notation CX.
+## The [Cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L8) class
+I defined a cell class which will be later used to record if a character is on this cell or not. A collection of these cells would then represent a field of possible positions that a character could move or not move into. I divided each type of cells with inheritance from this class, and built a [method](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L98) to create a cell from string using the previous notation CX.
 
 F [cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/WalkableCells/CellFloor.cs#L7)
 
@@ -66,13 +66,11 @@ V [cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7b
 
 The important aspect to remember about the cells is that, given a cell, you should always be able to ask where the cell is in the Unity world ([Real world](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L14)), and where it is in the [matrix/grid](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L15) world.
 
+## [Terrain controller](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L10)
+As a esthetic choice I decided to not use the whole map, and leave a small border between where the map actually starts, and where the terrain actually starts.
+![side](https://github.com/Kraddak/UnityStudy/assets/40320975/bb94d0b8-652b-44d6-981d-7303cfaa848f)
 
-I want the (terrain) to divided in square cells, and be able to map terrain cells into this [GridSystem](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/GridSystem.cs#L12C9-L12C51).
+### My terrain decisions and assumptions:
+1. The terrain is more of an urban area rather than a natural area.
+2. 
 
-
-In my game I want to use a square like map, with square cells. The following image contains the kind of terrain/cells I intend to use for now.
-![cells](https://github.com/Kraddak/UnityStudy/assets/40320975/28c88625-7dc7-45d4-9485-df2553a70fee)
-
-
-
-![cellFloorPoints](https://github.com/Kraddak/UnityStudy/assets/40320975/d0b0aac7-7238-4bbc-b60e-a8728d158556)
