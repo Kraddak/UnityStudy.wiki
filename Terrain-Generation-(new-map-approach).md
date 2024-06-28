@@ -1,6 +1,7 @@
 #Terrain Generation
 In this section I am going to talk about a different way of generating a map using the "[terrain](https://docs.unity3d.com/Manual/script-Terrain.html)" class of unity. 
 This approach differs from using a [custom mesh](https://github.com/Kraddak/UnityStudy/wiki/Creating-a-map-with-floating-islands), by using the unity terrain a lot of groundwork is already prepared for us.
+![terrain](https://github.com/Kraddak/UnityStudy/assets/40320975/a5843eda-8a28-4e5d-9bb0-4fd9f825040c)
 
 ## A cell approach
 A cell C can be of different types, consider the following notation: C ∈ {F, V, O, A, W, D, S}
@@ -67,8 +68,9 @@ V [cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7b
 The important aspect to remember about the cells is that, given a cell, you should always be able to ask where the cell is in the Unity world ([Real world](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L14)), and where it is in the [matrix/grid](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L15) world.
 
 ## [Terrain controller](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L10)
-As a esthetic choice I decided to not use the whole map, and leave a small border between where the map actually starts, and where the terrain actually starts.
+As an esthetic choice I decided to not use the whole map, and leave a small border between where the map actually starts (RED), and where the terrain actually starts. The terrain is also very high on purpose, again an esthetic choice. Eventually I will create a shader that will make invisible the lower part of the map, and only show the upper "real parts" of the terrain. We could say that half of the terrain is actually invisible to the user (BLUE).
 ![side](https://github.com/Kraddak/UnityStudy/assets/40320975/bb94d0b8-652b-44d6-981d-7303cfaa848f)
+![hidden](https://github.com/Kraddak/UnityStudy/assets/40320975/0f92e5e3-e6cd-4336-9904-855e1af1c805)
 
 ### My terrain decisions and assumptions:
 1. The terrain is more of an urban area rather than a natural area.
