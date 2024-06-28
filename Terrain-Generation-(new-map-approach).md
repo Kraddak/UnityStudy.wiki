@@ -92,7 +92,7 @@ So basically by doing "SetCell(2, 2, (_,_) => 1)", we are basically saying "Make
 
 In the alias function [SetCell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L225), when an instance of Cell is passed, the cell itself will give the lambda function that will describe how the cell will look like, and it's altitude.
 
-
+The last important step to consider is how we give the Cell class the coordinate of it's real position in the scenario. This is what the [SetCoorWorld](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L228) function does. The method [GetPosition](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L247) calculates the coordinates Vector3 of the four edges of the square cell. By calculating the four points, we can establish the real coordinates of the [center](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L45) of the cell. 
 
 
 
