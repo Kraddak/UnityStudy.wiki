@@ -53,6 +53,10 @@ This example matrix would then be visualized in reality like the following image
 ![cellFloor](https://github.com/Kraddak/UnityStudy/assets/40320975/c4abd23e-5b23-4a21-a73a-f9ab2f010bbf)
 
 
+## The Cell class
+I defined a [Cell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L8) class which will be later used to record if a character is on this cell or not. A collection of these cells would then represent a field of possible positions that a character could move or not move into. I divided each type of cells with inheritance from this class, and built a [method](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/Cells/Cell.cs#L98) to create a cell from string using the previous notation CX.
+
+
 
 I want the (terrain) to divided in square cells, and be able to map terrain cells into this [GridSystem](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/GridSystem.cs#L12C9-L12C51).
 
