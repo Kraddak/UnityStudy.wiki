@@ -112,7 +112,7 @@ Let's see how the [MoveAction](https://github.com/Kraddak/UnityStudy/blob/d00359
         Pathfinder.Instance.Activate(this.unit.transform.position, this.unit.GetRemainingMovement());*/
     }
 ```
-The video below (sorry for the poor resolution, the upload limit is pretty severe) shows how when a character is selected and in standby, we can select other actions. But once we issue for example the command to move, we cannot issue the other command to aim (I am pressing the second button continously while the character is moving). Only when the moving animation is finished the aim command is finnaly issued.
+The video below (sorry for the poor resolution, the upload limit is pretty severe) shows how, when a character is selected and in standby, we can select other actions. But once we issue, for example the command to move, we cannot issue the other command to aim (I am pressing the second button continously while the character is moving). Only when the moving animation is finished the aim command is finally issued.
 ![NoCommandOvverride (1)](https://github.com/Kraddak/UnityStudy/assets/40320975/b6693308-d5a6-4e82-95a7-de9f17e60bd8)
 
  
