@@ -83,7 +83,10 @@ mesh = new float[terrainResolution, terrainResolution];
 terrain.terrainData.SetHeights(0, 0, mesh); // assigning the height values directly
 ```
 Let's now take an arbitrary area of space, like a square 5x5 or 6x6, and say that is a cell.
-![cellFloorPoints](https://github.com/Kraddak/UnityStudy/assets/40320975/4f277693-c07b-4c4c-a498-02fd76bd1528)
+![cellFloor](https://github.com/Kraddak/UnityStudy/assets/40320975/169f7a16-15ec-4447-a24d-3b4b5946c491)
+
+
+
 It would be nice to be able to set a cell to the wanted height and to the wanted form (slope, obstacle, etc...). This is what the method [SetCell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L162) is doing. By giving a "curve" function in the parameters, we can decide the cell height and how it will look like (This is how I can make obstacle and slope cells).
 So basically by doing "SetCell(2, 2, (_,_) => 1)", we are basically saying "Make the cell [2,2], and every point of the cell will have altitude 1" (a flat cell).
 
