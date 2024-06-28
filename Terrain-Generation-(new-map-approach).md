@@ -1,6 +1,7 @@
 #Terrain Generation
 In this section I am going to talk about a different way of generating a map using the "[terrain](https://docs.unity3d.com/Manual/script-Terrain.html)" class of unity. 
 This approach differs from using a [custom mesh](https://github.com/Kraddak/UnityStudy/wiki/Creating-a-map-with-floating-islands), by using the unity terrain a lot of groundwork is already prepared for us.
+My objective is to create an infrastructure that allows me to generate maps quickly and efficently, and later use it to generate scenarios randomically.
 ![terrain](https://github.com/Kraddak/UnityStudy/assets/40320975/a5843eda-8a28-4e5d-9bb0-4fd9f825040c)
 
 ## A cell approach
@@ -81,4 +82,14 @@ terrainResolution = terrain.terrainData.heightmapResolution;
 mesh = new float[terrainResolution, terrainResolution];
 terrain.terrainData.SetHeights(0, 0, mesh); // assigning the height values directly
 ```
+Let's now take an arbitrary area of space, like a square 5x5 or 6x6, and say that is a cell.
+![cellFloorPoints](https://github.com/Kraddak/UnityStudy/assets/40320975/4f277693-c07b-4c4c-a498-02fd76bd1528)
+It would be nice to be able to set a cell to the wanted height and to the wanted form (slope, obstacle, etc...). This is what the method [SetCell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L162) is doing. By giving a "curve" function in the parameters, we can decide the cell height and how it will look like (This is how I can make obstacle and slope cells).
+So basically by doing "SetCell(2, 2, (_,_) => 1)", we are basically saying "Make the cell [2,2], and every point of the cell will have altitude 1" (a flat cell).
+
+In the alias function [SetCell](https://github.com/Kraddak/UnityStudy/blob/34e71d204eef3c9d596bfd240e7bf40f0229710e/TerrainController.cs#L225), when an instance of Cell is passed, the cell itself will give the lambda function that will describe how the cell will look like, and it's altitude.
+
+
+
+
 
