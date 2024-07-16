@@ -16,6 +16,5 @@ The objective of this wiki is to explain various concept I have learned while us
 
 ![MST - NewMapApproach - Windows, Mac, Linux - Unity 2021 3 18f1 Personal _DX11_ 2023-09-20 09-12-05 (1)](https://github.com/Kraddak/UnityStudy/assets/40320975/b648a870-0272-4439-a5d7-d7f899bb5d0b)
 
-![MST-MapGeneration11-25-23-WindowsMacLinux-Unity2021 3 18f1Personal_DX11_2024-07-1619-42-46-ezgif com-video-to-gif-converter](https://github.com/user-attachments/assets/d7ca0942-0342-4851-9406-2e1845bb503d)
 
 
